@@ -14,7 +14,7 @@
   // hue per section (see GLITCH_RAMPS), as a dark-to-light ramp like the
   // greens, so the dither still shows each leaf's shading and veins.
   const glitchTheme = ([c0, c1, c2, c3, c4]) => ({
-    count: 160,
+    count: 280,
     opacity: 0.3,
     dither: 18,
     tones: [
@@ -26,7 +26,7 @@
   });
   const THEMES = {
     jungle: {
-      count: 360,
+      count: 630,
       opacity: 1,
       dither: 18,
       tones: [
@@ -169,7 +169,7 @@
   }
 
   // sizeEl sets the leaf size, so short sections can match the hero's leaves.
-  function foliage(el, { count, opacity, dither, tones, palette }, seed, sizeEl = el) {
+  function foliage(el, { count, opacity, dither, tones, palette, pixel = PIXEL }, seed, sizeEl = el) {
     el.classList.add('has-leaves');
     const canvas = document.createElement('canvas');
     canvas.className = 'leaves';
@@ -231,14 +231,14 @@
       ctx.putImageData(image, 0, 0);
     }
 
-    // All sizes below are in art pixels (1 art pixel = PIXEL screen pixels).
+    // All sizes below are in art pixels (1 art pixel = pixel screen pixels).
     function draw() {
-      width = Math.max(1, Math.ceil(el.clientWidth / PIXEL));
-      height = Math.max(1, Math.ceil(el.clientHeight / PIXEL));
+      width = Math.max(1, Math.ceil(el.clientWidth / pixel));
+      height = Math.max(1, Math.ceil(el.clientHeight / pixel));
       canvas.width = width;
       canvas.height = height;
       ctx.imageSmoothingEnabled = false;
-      baseLen = Math.min(170, Math.max(70, Math.min(sizeEl.clientWidth, sizeEl.clientHeight * 1.4) * 0.13)) / PIXEL;
+      baseLen = Math.min(170, Math.max(70, Math.min(sizeEl.clientWidth, sizeEl.clientHeight * 1.4) * 0.13)) / pixel;
       // Sprites drawn at the largest on-screen size; only rebuild when the scale changes.
       const scale = Math.ceil(baseLen * 1.6 / 4) * 4;
       if (scale !== spriteScale) {
@@ -280,6 +280,18 @@
 
   const hero = document.querySelector('.hero');
   if (hero) foliage(hero, THEMES.jungle, SEED);
+  // Finer leaves in the small host frame, picking up the portrait's teal rim.
+  const host = document.querySelector('.host-card');
+  if (host) {
+    const mint = { dark: '#08362a', base: '#136447', light: '#2b9667', vein: '#65cc99' };
+    foliage(host, {
+      ...THEMES.jungle,
+      count: 192,
+      pixel: 3,
+      tones: [...THEMES.jungle.tones, mint],
+      palette: [...THEMES.jungle.palette, ...Object.values(mint).map(hexRgb)],
+    }, SEED + 101);
+  }
   // Shuffle the ramps so neighbouring sections never share a hue.
   const rampRand = rng(SEED * 13);
   const ramps = GLITCH_RAMPS

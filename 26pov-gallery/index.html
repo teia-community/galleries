@@ -256,54 +256,136 @@
 
     <!-- The exhibition, its guest speakers and partners. People use the same
          card as the 26 artists; colours are sampled from each avatar. -->
-    <section class="section artists exhibition" id="exhibition" aria-labelledby="exhibition-title">
+    <section class="section artists exhibition" id="exhibition" aria-labelledby="exhibition-title" data-leaf-density="3">
       <h2 class="section-title" id="exhibition-title">The Metaverse Exhibition</h2>
       <div class="exhibition-info">
         <p class="exhibition-date"><time datetime="2026-12-19T17:00:00+01:00">December 19, 2026 · 5pm CET / 11am ET</time></p>
         <p class="section-lead">26 artists, each with their own style, background and perspective, in one A–Z collection and a shared virtual exhibition, in collaboration with the Teia community.</p>
         <a class="pill" href="https://www.oncyber.com/26pov" target="_blank" rel="noopener">Enter the exhibition on oncyber ↗</a>
       </div>
-      <h3 class="artists-group">Guest speakers</h3>
-      <ul class="artist-grid artist-grid--few">
+      <ul class="artist-grid artist-grid--few host-grid">
         <li>
-          <a class="artist-card" href="https://x.com/YinYangYoeshi" target="_blank" rel="noopener" style="--c1: #eff3f4; --c2: #8a8c87; --c3: #eff3f4;">
-            <img class="artist-avatar" src="avatars/YinYangYoeshi.jpg" width="72" height="72" alt="" loading="lazy">
-            <span class="artist-handle">@YinYangYoeshi</span>
-            <span class="artist-link">View on X ↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="artist-card" href="https://x.com/TrendVAN" target="_blank" rel="noopener" style="--c1: #8d8dad; --c2: #7a564c; --c3: #b9b9d6;">
-            <img class="artist-avatar" src="avatars/TrendVAN.jpg" width="72" height="72" alt="" loading="lazy">
-            <span class="artist-handle">@TrendVAN</span>
-            <span class="artist-link">View on X ↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="artist-card" href="https://x.com/deltasauce" target="_blank" rel="noopener" style="--c1: #2f7be0; --c2: #938f8a; --c3: #9cc3f5;">
-            <img class="artist-avatar" src="avatars/deltasauce.jpg" width="72" height="72" alt="" loading="lazy">
-            <span class="artist-handle">@deltasauce</span>
-            <span class="artist-link">View on X ↗</span>
+          <a id="host" class="artist-card host-card" href="https://x.com/MadDolphNFT" target="_blank" rel="noopener" style="--c1: #269ba7; --c2: #269ba7; --c3: #72eff6;">
+            <h3 class="artists-group">Host</h3>
+            <img class="artist-avatar" src="avatars/MadDolphNFT-x.jpg" width="72" height="72" alt="" loading="lazy">
+            <span class="artist-handle">@MadDolphNFT</span>
+            <span class="artist-link">Official Host ↗</span>
           </a>
         </li>
       </ul>
-      <h3 class="artists-group">Partners</h3>
-      <ul class="artist-grid artist-grid--few">
-        <li>
-          <a class="artist-card" href="https://x.com/VAVortex" target="_blank" rel="noopener" style="--c1: #9a9a9a; --c2: #6f6f6f; --c3: #eeeeed;">
-            <img class="artist-avatar" src="avatars/VAVortex.jpg" width="72" height="72" alt="" loading="lazy">
-            <span class="artist-handle">@VAVortex</span>
-            <span class="artist-link">Community partner ↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="artist-card" href="https://x.com/verseumapp" target="_blank" rel="noopener" style="--c1: #ff17ba; --c2: #fe90dd; --c3: #fffeff;">
-            <img class="artist-avatar" src="avatars/verseumapp.jpg" width="72" height="72" alt="" loading="lazy">
-            <span class="artist-handle">@verseumapp</span>
-            <span class="artist-link">Metaverse partner ↗</span>
-          </a>
-        </li>
-      </ul>
+      <div class="single-credits">
+        <div class="credit-panel" role="group" aria-labelledby="official-sponsor">
+          <h3 class="artists-group" id="official-sponsor">Official Sponsor</h3>
+          <ul class="credit-profiles">
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/TeiaCommunity" target="_blank" rel="noopener" style="--c1: #b6c8b8; --c2: #b6c8b8; --c3: #f4f4ef;">
+              <img class="artist-avatar" src="avatars/TeiaCommunity-x.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@TeiaCommunity</span>
+              <span class="artist-link">Official Sponsor ↗</span>
+            </a>
+          </li>
+          </ul>
+        </div>
+        <div class="credit-panel" role="group" aria-labelledby="moderator-and-game-host">
+          <h3 class="artists-group" id="moderator-and-game-host">Moderator and Game Host</h3>
+          <ul class="credit-profiles">
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/ReachROCKIN" target="_blank" rel="noopener" style="--c1: #bf734b; --c2: #bf734b; --c3: #ffbc85;">
+              <img class="artist-avatar" src="avatars/ReachROCKIN-x.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@ReachROCKIN</span>
+              <span class="artist-link">Moderator and Game Host ↗</span>
+            </a>
+          </li>
+          </ul>
+        </div>
+        <div class="credit-panel" role="group" aria-labelledby="metaverse-host">
+          <h3 class="artists-group" id="metaverse-host">Metaverse Host</h3>
+          <ul class="credit-profiles">
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/JohannaNyqvist" target="_blank" rel="noopener" style="--c1: #f4d493; --c2: #f4d493; --c3: #f392b2;">
+              <img class="artist-avatar" src="avatars/JohannaNyqvist.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@JohannaNyqvist</span>
+              <span class="artist-link">Metaverse Host ↗</span>
+            </a>
+          </li>
+          </ul>
+        </div>
+      </div>
+      <div class="credit-panel" role="group" aria-labelledby="guest-speakers">
+        <h3 class="artists-group" id="guest-speakers">Guest speakers</h3>
+        <ul class="credit-profiles">
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/YinYangYoeshi" target="_blank" rel="noopener" title="@YinYangYoeshi" aria-label="@YinYangYoeshi" style="--c1: #eff3f4; --c2: #8a8c87; --c3: #eff3f4;">
+              <img class="artist-avatar" src="avatars/YinYangYoeshi.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@YinYangYoeshi</span>
+            </a>
+          </li>
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/TrendVAN" target="_blank" rel="noopener" title="@TrendVAN" aria-label="@TrendVAN" style="--c1: #8d8dad; --c2: #7a564c; --c3: #b9b9d6;">
+              <img class="artist-avatar" src="avatars/TrendVAN.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@TrendVAN</span>
+            </a>
+          </li>
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/deltasauce" target="_blank" rel="noopener" title="@deltasauce" aria-label="@deltasauce" style="--c1: #2f7be0; --c2: #938f8a; --c3: #9cc3f5;">
+              <img class="artist-avatar" src="avatars/deltasauce.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@deltasauce</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="credit-panel" role="group" aria-labelledby="metaverse-partners">
+        <h3 class="artists-group" id="metaverse-partners">Metaverse partners</h3>
+        <ul class="credit-profiles">
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/verseumapp" target="_blank" rel="noopener" style="--c1: #ff17ba; --c2: #fe90dd; --c3: #fffeff;">
+              <img class="artist-avatar" src="avatars/verseumapp.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@verseumapp</span>
+            </a>
+          </li>
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/oncyber" target="_blank" rel="noopener" style="--c1: #8275dc; --c2: #8275dc; --c3: #c9c4ff;">
+              <img class="artist-avatar" src="avatars/oncyber-x.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@oncyber</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="credit-panel" role="group" aria-labelledby="community-partners">
+        <h3 class="artists-group" id="community-partners">Community partners</h3>
+        <ul class="credit-profiles">
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/VAVortex" target="_blank" rel="noopener" style="--c1: #9a9a9a; --c2: #6f6f6f; --c3: #eeeeed;">
+              <img class="artist-avatar" src="avatars/VAVortex.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@VAVortex</span>
+            </a>
+          </li>
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/paladinpunks" target="_blank" rel="noopener" style="--c1: #cb65ac; --c2: #cb65ac; --c3: #ffbaeb;">
+              <img class="artist-avatar" src="avatars/paladinpunks-x.png" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@paladinpunks</span>
+            </a>
+          </li>
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/LinkedByArt" target="_blank" rel="noopener" style="--c1: #d39941; --c2: #d39941; --c3: #ffda8e;">
+              <img class="artist-avatar" src="avatars/LinkedByArt-x.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@LinkedByArt</span>
+            </a>
+          </li>
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/TheTezos" target="_blank" rel="noopener" style="--c1: #328fd7; --c2: #328fd7; --c3: #8fd4ff;">
+              <img class="artist-avatar" src="avatars/TheTezos-x.jpg" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@TheTezos</span>
+            </a>
+          </li>
+          <li>
+            <a class="artist-card credit-profile" href="https://x.com/TezosCommons" target="_blank" rel="noopener" style="--c1: #47bc96; --c2: #47bc96; --c3: #96f3cf;">
+              <img class="artist-avatar" src="avatars/TezosCommons-x.png" width="72" height="72" alt="" loading="lazy">
+              <span class="artist-handle">@TezosCommons</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- Shows every piece minted as "26pov" or "#26pov". -->
