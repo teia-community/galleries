@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>#CrossPollination · Collector Volume</title>
+  <title>#CrossPollination · Volume</title>
   <meta name="robots" content="noindex, nofollow">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -152,37 +152,44 @@
 
     .hidden { display: none; }
 
-    /* ── Restricted wallets ── */
-    .badge {
-      display: inline-block;
-      margin-left: 8px;
-      padding: 0 6px;
-      border: 1px solid #5a2626;
-      color: #c55;
-      font-size: 10px;
-      line-height: 16px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      vertical-align: middle;
+    /* ── Tabs ── */
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+    .tabs button[aria-selected="true"] { border-color: #999; color: #fff; }
+    :focus-visible { outline: 2px solid #999; outline-offset: 2px; }
+
+    /* ── Pieces ── */
+    #panel-pieces th, #panel-pieces td { text-align: right; }
+    #panel-pieces .text { text-align: left; }
+    #panel-pieces td.title { min-width: 160px; white-space: normal; }
+    #panel-pieces td.title a { color: #fff; }
+    #panel-pieces th button {
+      border: 0;
+      color: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+      padding: 0;
+      text-transform: inherit;
     }
-    tr.restricted td a { color: #c77; }
-    #restricted-block { margin-top: 20px; }
-    #restricted-count { color: #c55; margin-bottom: 8px; }
-    #restricted-list { list-style: none; }
-    #restricted-list li { padding: 2px 0; }
-    #restricted-list a { color: #c77; text-decoration: none; }
-    #restricted-list a:hover { text-decoration: underline; }
+    #panel-pieces .thumb { padding-right: 0; width: 60px; }
+    .thumb img { background: #1a1a1a; display: block; height: 48px; object-fit: cover; width: 48px; }
+    .of { color: #777; }
   </style>
 </head>
 <body>
 
-  <h1>#CrossPollination · Collector Volume</h1>
+  <h1>#CrossPollination · Volume</h1>
   <p class="subtitle">
-    What each wallet spent on <span>#CrossPollination</span> works, primary and secondary sales · the collabs shown in the <a href="./">gallery</a>
+    Primary and secondary sales of <span>#CrossPollination</span> works, by wallet and by piece · the collabs shown in the <a href="./">gallery</a>
   </p>
 
   <div id="status">Loading…</div>
 
+  <div class="tabs" role="tablist" aria-label="Volume by">
+    <button type="button" role="tab" id="tab-collectors" aria-controls="panel-collectors" aria-selected="true">Collectors</button>
+    <button type="button" role="tab" id="tab-pieces" aria-controls="panel-pieces" aria-selected="false" tabindex="-1">Pieces</button>
+  </div>
+
+  <div id="panel-collectors" role="tabpanel" aria-labelledby="tab-collectors">
   <div class="stats hidden" id="stats-block">
     <div class="stat-item">
       <span class="stat-label">Works</span>
@@ -235,6 +242,46 @@
       </table>
     </div>
     <p class="note" id="note"></p>
+  </div>
+  </div>
+
+  <div id="panel-pieces" class="hidden" role="tabpanel" aria-labelledby="tab-pieces">
+    <div id="pieces-block" class="hidden">
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-label">Pieces sold</span>
+          <span class="stat-val" id="stat-sold"></span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Sales</span>
+          <span class="stat-val" id="stat-piece-sales"></span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Volume</span>
+          <span class="stat-val" id="stat-piece-volume"></span>
+        </div>
+      </div>
+      <div class="list-header">
+        <strong id="piece-count"></strong>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="thumb"></th>
+              <th class="text" data-piece-key="title"><button type="button">Title</button></th>
+              <th class="text" data-piece-key="artist"><button type="button">Artist</button></th>
+              <th data-piece-key="volume"><button type="button">Volume</button></th>
+              <th data-piece-key="sales"><button type="button">Sales</button></th>
+              <th data-piece-key="collectors"><button type="button">Collectors</button></th>
+              <th data-piece-key="left"><button type="button">Editions left</button></th>
+            </tr>
+          </thead>
+          <tbody id="pieces"></tbody>
+        </table>
+      </div>
+      <p class="note">Volume is everything a piece has sold for, in XTZ, primary and secondary, whoever bought it. Collectors: wallets holding the piece now, without its artists. Editions left: still listed by the artist, out of all editions.</p>
+    </div>
   </div>
 
   <script>
@@ -387,10 +434,13 @@
               token_id
               editions
               burned_editions
+              name
               artist_address
+              artist_profile { name }
               display_uri
-              teia_meta { content_rating accessibility is_signed }
+              teia_meta { preview_uri content_rating accessibility is_signed }
               holdings(where: { amount: { _gt: "0" } }) { holder_address amount }
+              listings(where: { status: { _eq: "active" } }) { seller_address amount_left }
             }
           }
         }
@@ -450,7 +500,7 @@
           <td class="${r.purchases ? '' : 'zero'}">${r.purchases}</td>
           <td class="${r.held ? '' : 'zero'}">${r.held}</td>
         </tr>`).join('');
-      document.querySelectorAll('th').forEach((th) =>
+      document.querySelectorAll('#panel-collectors th').forEach((th) =>
         th.classList.toggle('sorted', th.dataset.key === sortKey));
     }
 
@@ -462,6 +512,153 @@
       }
       return lines.join('\n') + '\n';
     }
+
+    // ── Volume per piece ────────────────────────────────────────────────────────
+    let pieces = [];
+    let pieceSortKey = 'volume';
+    let pieceSortDesc = true;
+    // ignores case, accents and punctuation, and puts 2 before 10
+    const byName = new Intl.Collator('en', { numeric: true, sensitivity: 'base', ignorePunctuation: true }).compare;
+
+    // Collab profiles are named after the artist with a "_CP" suffix.
+    function artistName(token) {
+      const name = token.artist_profile && token.artist_profile.name;
+      if (name) return name.replace(/[_-]CP$/, '');
+      const addr = token.artist_address;
+      return addr ? `${addr.slice(0, 5)}…${addr.slice(-5)}` : 'Unknown artist';
+    }
+
+    // Same preview order as the gallery.
+    function previewSources(token) {
+      const preview = token.teia_meta && token.teia_meta.preview_uri;
+      return [
+        ...(preview ? [`https://imgproxy.teia.rocks${preview}`] : []),
+        `https://assets.objkt.media/file/assets-003/${token.fa2_address}/${token.token_id}/thumb400`,
+        `https://cache.teia.rocks/ipfs/${token.display_uri.replace('ipfs://', '')}`,
+      ];
+    }
+
+    function buildPieceRow(piece) {
+      const row = document.createElement('tr');
+      const cell = (cls, ...content) => {
+        const td = document.createElement('td');
+        td.className = cls;
+        td.append(...content);
+        row.append(td);
+      };
+      const number = (n, text = String(n)) => cell(n ? '' : 'zero', text);
+
+      const img = document.createElement('img');
+      const sources = previewSources(piece);
+      img.alt = '';
+      img.loading = 'lazy';
+      img.onerror = () => {
+        sources.shift();
+        if (sources.length) img.src = sources[0];
+        else img.remove();
+      };
+      img.src = sources[0];
+      cell('thumb', img);
+
+      const link = document.createElement('a');
+      link.href = `https://teia.art/objkt/${piece.token_id}`;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = piece.title;
+      cell('text title', link);
+      cell('text', piece.artist);
+
+      cell(piece.volume ? 'total' : 'zero', `${formatXtz(piece.volume)} ꜩ`);
+      number(piece.sales);
+      number(piece.collectors);
+      const of = document.createElement('span');
+      of.className = 'of';
+      of.textContent = ` / ${piece.supply}`;
+      cell(piece.left ? '' : 'zero', String(piece.left), of);
+      return row;
+    }
+
+    function renderPieces() {
+      const sorted = [...pieces].sort((a, b) => {
+        const av = a[pieceSortKey], bv = b[pieceSortKey];
+        const cmp = typeof av === 'string' ? byName(av, bv) : av - bv;
+        return (pieceSortDesc ? -cmp : cmp) || b.volume - a.volume || byName(a.title, b.title);
+      });
+      document.getElementById('pieces').replaceChildren(...sorted.map(buildPieceRow));
+      document.querySelectorAll('[data-piece-key]').forEach((th) => {
+        const active = th.dataset.pieceKey === pieceSortKey;
+        th.classList.toggle('sorted', active);
+        if (active) th.setAttribute('aria-sort', pieceSortDesc ? 'descending' : 'ascending');
+        else th.removeAttribute('aria-sort');
+      });
+    }
+
+    // Unlike the wallet table, this counts every XTZ sale, including to the work's own artist.
+    function loadPieces(tokens, sales) {
+      const sold = new Map();
+      for (const sale of sales) {
+        if (!isTez(sale.currency)) continue;
+        const s = sold.get(tokenKey(sale)) || { volume: 0, sales: 0 };
+        s.volume += Number(sale.price || 0);
+        s.sales++;
+        sold.set(tokenKey(sale), s);
+      }
+      pieces = tokens.map((t) => ({
+        ...t,
+        title: (t.name || 'Untitled').trim(),
+        artist: artistName(t),
+        volume: 0,
+        sales: 0,
+        ...sold.get(tokenKey(t)),
+        collectors: new Set(t.holdings.map((h) => h.holder_address).filter((a) => isCollector(a, t))).size,
+        // what the artists still have for sale: not the copies they kept, nor resales
+        left: t.listings
+          .filter((l) => t.creators.has(l.seller_address))
+          .reduce((n, l) => n + Number(l.amount_left), 0),
+        supply: t.editions - (t.burned_editions || 0),
+      }));
+      const sum = (key) => pieces.reduce((n, p) => n + p[key], 0);
+      document.getElementById('stat-sold').textContent = `${pieces.filter((p) => p.sales).length} of ${pieces.length}`;
+      document.getElementById('stat-piece-sales').textContent = sum('sales');
+      document.getElementById('stat-piece-volume').textContent = `${formatXtz(sum('volume'))} XTZ`;
+      document.getElementById('piece-count').textContent = `${pieces.length} piece${pieces.length === 1 ? '' : 's'}`;
+      renderPieces();
+      document.getElementById('pieces-block').classList.remove('hidden');
+    }
+
+    // ── Tabs: volume.html#pieces opens the second one ───────────────────────────
+    const TABS = ['collectors', 'pieces'];
+    function showTab() {
+      const current = location.hash === '#pieces' ? 'pieces' : 'collectors';
+      for (const name of TABS) {
+        const tab = document.getElementById(`tab-${name}`);
+        tab.setAttribute('aria-selected', name === current);
+        tab.tabIndex = name === current ? 0 : -1;
+        document.getElementById(`panel-${name}`).classList.toggle('hidden', name !== current);
+      }
+    }
+    function selectTab(name) {
+      history.replaceState(null, '', `#${name}`);
+      showTab();
+    }
+    for (const name of TABS) {
+      const tab = document.getElementById(`tab-${name}`);
+      tab.addEventListener('click', () => selectTab(name));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const other = TABS.find((t) => t !== name);
+        selectTab(other);
+        document.getElementById(`tab-${other}`).focus();
+      });
+    }
+    window.addEventListener('hashchange', showTab);
+    document.querySelectorAll('[data-piece-key]').forEach((th) => th.addEventListener('click', () => {
+      const key = th.dataset.pieceKey;
+      if (key === pieceSortKey) pieceSortDesc = !pieceSortDesc;
+      else { pieceSortKey = key; pieceSortDesc = key !== 'title' && key !== 'artist'; }
+      renderPieces();
+    }));
+    showTab();
 
     async function load() {
       try {
@@ -484,6 +681,7 @@
 
         setStatus('Loading sales…');
         const sales = await fetchSales(TEZTOK, tokens);
+        loadPieces(tokens, sales);
 
         let primary = 0, secondary = 0, counted = 0, skipped = 0;
         for (const sale of sales) {
@@ -533,7 +731,7 @@
       }
     }
 
-    document.querySelectorAll('th').forEach((th) => th.addEventListener('click', () => {
+    document.querySelectorAll('#panel-collectors th').forEach((th) => th.addEventListener('click', () => {
       const key = th.dataset.key;
       if (key === sortKey) sortDesc = !sortDesc;
       else { sortKey = key; sortDesc = key !== 'address' && key !== 'rank'; }
